@@ -100,7 +100,7 @@ namespace score
 >ノーツのタイミングを表す構造体です  
 >
 >`const int bar` 小節数  
->`const double sec`  秒単位でのタイミング  
+>`const double sec`  秒単位でのタイミング(1小節の頭からの経過時間)  
 
 ### ::getConverter()  
 楽譜のタイミング表記からミリ秒に変換するクラスを取得する  
