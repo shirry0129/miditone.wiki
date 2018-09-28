@@ -87,6 +87,21 @@ namespace score
 **戻り値**  
 `const std::vector<Note> &`  
 
+>#### struct Note
+>ノーツの情報を保持する構造体です  
+>
+>`const NoteType type;` ノーツの種類  
+>`const int lane` レーンの位置 一番左が0, 一番右が3  
+>`const int index` その譜面中でのノーツの通し番号 (`std::vector`の要素番号と同じ)  
+>`const NoteTime t_beg` ノーツの始点のタイミング  
+>`const NoteTime t_end` ノーツの終点のタイミング  
+>
+>#### struct NoteTime
+>ノーツのタイミングを表す構造体です  
+>
+>`const int bar` 小節数  
+>`const double sec`  秒単位でのタイミング  
+
 ### ::getConverter()  
 楽譜のタイミング表記からミリ秒に変換するクラスを取得する  
 **戻り値**  
