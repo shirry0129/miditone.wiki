@@ -1,5 +1,7 @@
 namespace score
 ## class ScoreManager 
+譜面ファイルから音楽ゲームで使うノーツ情報を構築します
+
 ### ::ScoreManager()
 コンストラクタ
 
