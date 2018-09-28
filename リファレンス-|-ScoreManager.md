@@ -108,10 +108,10 @@ namespace score
 >ノーツの情報を保持する構造体です  
 >
 >`const NoteType type;` ノーツの種類  
->`const int lane` レーンの位置 一番左が0, 一番右が3  
+>`const int lane` レーンの位置 (一番左が0, 一番右が3)  
 >`const int index` その譜面中でのノーツの通し番号 (`std::vector`の要素番号と同じ)  
 >`const NoteTime t_beg` ノーツの始点のタイミング  
->`const NoteTime t_end` ノーツの終点のタイミング  
+>`const NoteTime t_end` ノーツの終点のタイミング (単押しノーツのときは`t_beg`と同じ値になります)  
 >
 >#### struct NoteTime
 >ノーツのタイミングを表す構造体です  
