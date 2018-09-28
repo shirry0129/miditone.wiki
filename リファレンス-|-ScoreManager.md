@@ -1,9 +1,9 @@
 namespace score
-## class Score 
-### ::Score()
+## class ScoreManager 
+### ::ScoreManager()
 コンストラクタ
 
-### ::Score(const char *file, Difficulty difficulty)
+### ::ScoreManager(const char *file, Difficulty difficulty)
 コンストラクタ  
 譜面を読み込んで構築  
 **引数**  
@@ -80,7 +80,12 @@ namespace score
 ### ::getHeader() 
 読み込んだ譜面のヘッダー情報(タイトルやアーティストなど)を返す  
 **戻り値**  
-`const Score::Header&` ヘッダー情報が格納された構造体  
+`const ScoreManager::Header&` ヘッダー情報が格納された構造体  
+
+### ::getNotes()
+読み込んだ譜面のノーツ情報を取得する  
+**戻り値**  
+`const std::vector<Note> &`  
 
 ### ::getConverter()  
 楽譜のタイミング表記からミリ秒に変換するクラスを取得する  
