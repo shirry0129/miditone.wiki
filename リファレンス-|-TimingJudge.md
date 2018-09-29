@@ -1,0 +1,2 @@
+namespace musicgame
+## class TimingJudge 
