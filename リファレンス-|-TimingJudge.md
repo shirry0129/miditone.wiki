@@ -54,7 +54,7 @@ bool create(
 #### 備考  
 *  `defaultBegJudgeFunc`, `defaultEndJudgeFunc`, `defaultMissedJudgeFunc`
 はデフォルトで登録されている判定関数です．これらの関数は`class TimingJudge`内で定義されています．  
-* `_enumRangeSec = 1.0`とすると，今の時間から1.0秒先に来るノーツまでが`_judgeBegFunc`に渡されます  
+* `_enumRangeSec = 1.0`とすると，今の時間から1.0秒先に来るノーツまでが列挙され`_judgeBegFunc`に渡されます  
 * `_enumRangeSec`に`0.0`以下を渡すと`false`を返します．
 
 
