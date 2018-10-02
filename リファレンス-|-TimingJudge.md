@@ -1,4 +1,101 @@
 namespace musicgame
 ## class TimingJudge 
-音楽ゲームで用いられる，ノーツのタイミング判定処理を行います
+音楽ゲームで用いられる，入力のタイミング判定処理を行います
+
+### ::TimingJudge
+```
+TimingJudge() noexcept;
+```
+**概要**  
+デフォルトコンストラクタ
+
+### ::TimingJudge
+```
+TimingJudge(
+	const notes_t &_notes,
+	const beg_judge_func_t &_judgeBegFunc = defaultBegJudgeFunc,
+	const end_judge_func_t &_judgeEndFunc = defaultEndJudgeFunc,
+	const missed_judge_func_t &_judgeMissedFunc = defaultMissedJudgeFunc,
+	double enumRangeSec = 1.0  // amplitude
+) noexcept;
+```
+**概要**  
+コンストラクタ  
+判定に必要な準備をして構築  
+
+※引数などの情報は`::create`を参照してください
+
+
+### ::create
+```
+bool create(
+	const notes_t &_notes,
+	const beg_judge_func_t &_judgeBegFunc = defaultBegJudgeFunc,
+	const end_judge_func_t &_judgeEndFunc = defaultEndJudgeFunc,
+	const missed_judge_func_t &_judgeMissedFunc = defaultMissedJudgeFunc,
+	double _enumRangeSec = 1.0 // amplitude
+) noexcept;
+```
+**概要**  
+ノーツ配置や判定関数を登録して，判定に必要な準備を行う  
+**引数**  
+`_notes` 1譜面のノーツ配置情報   
+`_judgeBegFunc` ノーツの始点を判定する関数のポインタ  
+`_judgeEndFunc` ノーツの終点を判定する関数のポインタ  
+`_judgeMissedFunc` 見逃したノーツを判定する関数のポインタ  
+`_enumRangeSec` `_judgeBegFunc`に渡されるノーツの最大範囲  
+**戻り値**  
+準備に成功すると`true`，失敗すると`false`を返します  
+**備考**  
+*  `defaultBegJudgeFunc`, `defaultEndJudgeFunc`, `defaultMissedJudgeFunc`
+はデフォルトで登録されている判定関数です．これらの関数は`class TimingJudge`内で定義されています．  
+* `_enumRangeSec = 1.0`とすると，今の時間から1.0秒先に来るノーツまでが`_judgeBegFunc`に渡されます  
+* `_enumRangeSec`に`0.0`以下を渡すと`false`を返します．
+
+### ::clear
+```
+void clear();
+```
+**概要**  
+ノーツの配置情報，判定結果などのすべてのデータを解放する
+
+### ::judge
+```
+std::vector<const JudgeResult*> judge(
+	double inputSec,
+        bool keyState,
+        int keyNum
+) noexcept;
+```
+**概要**  
+入力判定を行う  
+**引数**  
+`inputSec` 入力のタイミング (1小節の頭からの経過時間[秒])      
+`keyState` 入力キーの状態 (キーが押されているときは`true`，離されているときは`false`)  
+`keyNum` 入力キーの位置 (`Note::lane`の数字と対応)  
+**戻り値**  
+関数の呼び出しによって実行された，ノーツ判定の結果
+>#### struct JudgeResult
+>ノーツの判定結果を格納します  
+>`const Judgement result` 判定結果  
+>`const double error` 入力の誤差[秒]  
+enum class Judgement {
+		NONE = 0,
+		BEST,
+		BETTER,
+		GOOD,
+		NOTBAD,
+		BAD,
+		MISS,
+		HOLDBREAK,
+		HOLDCONTINUE
+	};
+```
+
+  
+**備考**  
+`defaultBegJudgeFunc`, `defaultEndJudgeFunc`, `defaultMissedJudgeFunc`
+はデフォルトで登録されている判定関数です．これらの関数は`class TimingJudge`内で定義されています．  
+`_enumRangeSec = 1.0`とすると，今の時間から1．0秒先に来るノーツまでが`_judgeBegFunc`に渡されます  
+`_enumRangeSec`に`0.0`以下を渡すと失敗します．
 
