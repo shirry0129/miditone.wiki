@@ -72,7 +72,7 @@ std::vector<const JudgeResult*> judge(
 **引数**  
 `inputSec` 入力のタイミング (1小節の頭からの経過時間[秒])      
 `keyState` 入力キーの状態 (キーが押されているときは`true`，離されているときは`false`)  
-`keyNum` 入力キーの位置 (`Note::lane`の数字と対応)  
+`keyNum` 入力キーの位置 (`struct Note::lane`の数字と対応)  
 **戻り値**  
 関数の呼び出しによって実行された，ノーツ判定の結果
 >### struct JudgeResult
@@ -94,15 +94,14 @@ std::vector<const JudgeResult*> judge(
 >`MISS` ミス  
 >`HOLDBREAK` 長押しノーツを消す(判定済みにする)
 >`HOLDCONTINUE` 長押しノーツを残す
-```
 
 ## ::getResults
 ```
 const std::vector<JudgeResult> &getResults() const noexcept;
 ```
-**概要**
-その時点までの判定結果を返す
-**戻り値**
+**概要**  
+その時点までの判定結果を返す  
+**戻り値**  
 判定結果を格納した`std::vector`への参照
 
 ## ::getJudgeStartNote
@@ -112,7 +111,6 @@ const score::Note &getJudgeStartNote(int laneNum) const noexcept;
 **概要**  
 判定対象のノーツの中で，一番早いタイミングのものを返す  
 **引数**  
-`laneNum` レーンの位置 (`Note::lane`の数字と対応)  
+`laneNum` レーンの位置 (`struct Note::lane`の数字と対応)  
 **戻り値**  
 一番早く判定されるノートへの参照  
-```
