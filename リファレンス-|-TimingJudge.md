@@ -91,6 +91,7 @@ _**見逃しノーツの判定があるため，この関数は毎フレーム�
 >
 >`const Judgement result` 判定結果  
 >`const double error` 入力の誤差[秒] (負数は入力が早かったことを表す) 
+>
 > ※他のメンバは[struct score::Note](https://github.com/shirry0129/MusicGame/wiki/%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9-%7C-ScoreManager#struct-note)を参照してください
   
 >### enum class Judgement
