@@ -77,12 +77,14 @@ std::vector<const JudgeResult*> judge(
 関数の呼び出しによって実行された，ノーツ判定の結果
 >### struct JudgeResult
 >ノーツの判定結果を格納します  
+>
 >`const Judgement result` 判定結果  
 >`const double error` 入力の誤差[秒]  
 > ※他のメンバは[struct score::Note](https://github.com/shirry0129/MusicGame/wiki/%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9-%7C-ScoreManager#struct-note)を参照してください 
 
 >### enum class Judgement
 >判定結果の評価を表す定数です  
+>
 >`NONE` 判定されていない  
 >`BEST` 1番良い評価  
 >`BETTER` 2番目に良い評価  
@@ -94,4 +96,23 @@ std::vector<const JudgeResult*> judge(
 >`HOLDCONTINUE` 長押しノーツを残す
 ```
 
-  
+## ::getResults
+```
+const std::vector<JudgeResult> &getResults() const noexcept;
+```
+**概要**
+その時点までの判定結果を返す
+**戻り値**
+判定結果を格納した`std::vector`への参照
+
+## ::getJudgeStartNote
+```
+const score::Note &getJudgeStartNote(int laneNum) const noexcept;
+```
+**概要**  
+判定対象のノーツの中で，一番早いタイミングのものを返す  
+**引数**  
+`laneNum` レーンの位置 (`Note::lane`の数字と対応)  
+**戻り値**  
+一番早く判定されるノートへの参照  
+```
