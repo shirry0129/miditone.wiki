@@ -5,20 +5,20 @@ namespace score
 ### ::ScoreManager()
 コンストラクタ
 
-### ::ScoreManager(const char *file, Difficulty difficulty)
+### ::ScoreManager(const std::string &file, Difficulty difficulty)
 コンストラクタ  
 譜面を読み込んで構築  
 **引数**  
 `file` 譜面ファイルへのパス  
 `difficulty` 読み込む難易度  
 
-### ::create(const char *file, Difficulty difficulty)
+### ::create(const std::string &file, Difficulty difficulty)
 譜面を読み込む  
 **引数**  
 `file` 譜面ファイルへのパス  
 `difficulty` 読み込む難易度  
 **戻り値**  
-正常に読み込みできたら`true`, 失敗したら`false`  
+`Error<ScoreManager::State>`のインスタンス
 
 ### ::recreate()
 現在読み込んだ譜面を解放して， 読み込みし直す  
