@@ -18,12 +18,12 @@ namespace score
 `file` 譜面ファイルへのパス  
 `difficulty` 読み込む難易度  
 **戻り値**  
-`Error<ScoreManager::State>`のインスタンス
+[`Error<ScoreManager::State>`](https://github.com/shirry0129/MusicGame/wiki/%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9-%7C-Error)のインスタンス
 
 ### ::recreate()
 現在読み込んだ譜面を解放して， 読み込みし直す  
 **戻り値**  
-正常に読み込みできたら`true`, 失敗したら`false`  
+[`Error<ScoreManager::State>`](https://github.com/shirry0129/MusicGame/wiki/%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9-%7C-Error)のインスタンス  
 **備考**  
 譜面を読み込んでいない状態で，この関数を呼び出すと必ず`false`を返します
 
@@ -51,6 +51,21 @@ namespace score
 単押しノーツ数  
 **備考**  
 譜面を読み込んでいない状態で，この関数を呼び出すと`0`を返します
+
+### ::getNumofNotes()
+読み込んだ譜面の総ノーツ数を返す  
+**戻り値**  
+総ノーツ数  
+**備考**  
+譜面を読み込んでいない状態で，この関数を呼び出すと`0`を返します
+
+### ::getNumofLaneNotes(int laneNum)
+指定したレーンに存在するノーツ数を返す  
+**引数**  
+`laneNum` レーンの番号  
+**備考**  
+譜面を読み込んでいない状態で，この関数を呼び出すと`0`を返します  
+存在しないレーン番号を指定した場合は`0`を返します
 
 ### ::getTempo()  
 読み込んだ譜面のテンポチェンジイベントを返す  
@@ -127,6 +142,19 @@ namespace score
 **戻り値**  
 `const score::ScoreTimeConverter&` インスタンスへの参照
 
+### ::getLastError()
+最後に発生したエラーを返す  
+**戻り値**  
+[`Error<ScoreManager::State>`](https://github.com/shirry0129/MusicGame/wiki/%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9-%7C-Error)
+のインスタンスの参照  
+**備考**  
+成功もエラーの一部として扱われます．  
+そのため，クラス内でエラーが発生した後に成功が起きると，この関数は成功を返します．  
+
+### ::getReader()
+クラス内部で使用している`ScoreReader`クラスのインスタンスを返す  
+**戻り値**  
+インスタンスへの参照
 
 
 
