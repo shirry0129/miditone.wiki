@@ -13,6 +13,7 @@ TimingJudge() noexcept;
 ## ::TimingJudge
 ```
 TimingJudge(
+        size_t numofKeys,
 	const notes_t &_notes,
 	const beg_judge_func_t &_judgeBegFunc = defaultBegJudgeFunc,
 	const end_judge_func_t &_judgeEndFunc = defaultEndJudgeFunc,
@@ -30,6 +31,7 @@ TimingJudge(
 ## ::create
 ```
 bool create(
+        size_t numofKeys,
 	const notes_t &_notes,
 	const beg_judge_func_t &_judgeBegFunc = defaultBegJudgeFunc,
 	const end_judge_func_t &_judgeEndFunc = defaultEndJudgeFunc,
@@ -42,6 +44,7 @@ bool create(
 ノーツ配置や判定関数を登録して，判定に必要な準備を行う  
 
 #### 引数 
+`numofKeys` 入力キーの数  
 `_notes` 1譜面のノーツ配置情報   
 `_judgeBegFunc` ノーツの始点を判定する関数のポインタ(オブジェクト)    
 `_judgeEndFunc` ノーツの終点を判定する関数のポインタ(オブジェクト)  
@@ -66,12 +69,33 @@ void clear();
 ノーツの配置情報，判定結果などのすべてのデータを解放する
 
 
+## ::input
+```
+TimingJudge& input(
+	size_t keyNum,
+	bool isPressed
+) noexcept;
+```
+#### 概要
+入力キーの状態を登録する
+
+#### 引数
+`keyNum` キーの番号  
+`isPressed` キーの状態 (押されていれば`true`, 離されていれば`false`)
+
+#### 戻り値
+`*this`
+
+#### 備考
+キーの番号が範囲外の場合，キーの状態は登録されません
+
+
 ## ::judge
 ```
-std::vector<const JudgeResult*> judge(
-	double inputSec,
-        bool keyState,
-        int keyNum
+using judge_results_t = std::vector<const JudgeResult*>; 
+
+judge_results_t judge(
+	double inputSec
 ) noexcept;
 ```
 #### 概要  
@@ -79,9 +103,7 @@ std::vector<const JudgeResult*> judge(
 _**見逃しノーツの判定があるため，この関数は毎フレーム呼び出すようにしてください**_  
 
 #### 引数  
-`inputSec` 入力のタイミング (1小節の頭からの経過時間[秒])      
-`keyState` 入力キーの状態 (キーが押されているときは`true`，離されているときは`false`)  
-`keyNum` 入力キーの位置 (`struct Note::lane`の数字と対応)  
+`inputSec` 入力のタイミング (1小節の頭からの経過時間[秒])
 
 #### 戻り値  
 関数の呼び出しによって実行された，ノーツ判定の結果
@@ -108,8 +130,8 @@ _**見逃しノーツの判定があるため，この関数は毎フレーム�
 >`HOLDCONTINUE` 長押しノーツを残す
 
 #### 備考 
-* 各入力キーの状態を毎フレームこの関数に渡してください．見逃しノーツが判定されないと，この関数の実行コストが徐々に大きくなります．
-* `keyNum`が範囲外の値の場合，空の判定結果を返します．  
+* 毎フレームこの関数を実行してください．見逃しノーツが判定されないと，この関数の実行コストが徐々に大きくなります．
+* `::input`で渡されたキーの状態をチェックして，判定処理を行います
 * ノーツ情報が登録されていない状態で，この関数を呼び出すと空の判定結果を返します．  
 
 
