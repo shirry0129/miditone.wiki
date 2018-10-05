@@ -6,7 +6,7 @@ namespace score {
 	class Error;
 
         using char_type = char;
-	using get_errormsg_func_t = std::function<std::basic_string<char_type>(T)>;
+	using create_errmsg_func_t = std::function<std::basic_string<char_type>(T)>;
 }	
 ```
 エラーコードやその内容を表現します
